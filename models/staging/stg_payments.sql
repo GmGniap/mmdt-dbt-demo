@@ -1,25 +1,12 @@
-with source as (
-    
-    {#-
-    Normally we would select from the table here, but we are using seeds to load
-    our data in this project
-    #}
-    select * from {{ ref('raw_payments') }}
-
-),
-
-renamed as (
-
-    select
-        id as payment_id,
-        order_id,
-        payment_method,
-
-        -- `amount` is currently stored in cents, so we convert it to dollars
-        amount / 100 as amount
-
-    from source
-
+WITH raw_payments as (
+    SELECT
+    id,
+    order_id,
+    payment_method,
+    amount,
+    {{ cents_to_dollars('amount') }} as amount_usd,
+    'success' as payment_status
+    FROM {{ source('external_jaffle_data', 'raw_payments') }}
 )
 
-select * from renamed
+SELECT * FROM raw_payments

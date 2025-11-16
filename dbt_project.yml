@@ -1,9 +1,9 @@
-name: 'jaffle_shop'
+name: "jaffle_shop"
 
 config-version: 2
-version: '0.1'
+version: "0.1"
 
-profile: 'jaffle_shop'
+profile: "jaffle_shop"
 
 model-paths: ["models"]
 seed-paths: ["seeds"]
@@ -13,22 +13,31 @@ macro-paths: ["macros"]
 
 target-path: "target"
 clean-targets:
-    - "target"
-    - "dbt_modules"
-    - "logs"
+  - "target"
+  - "dbt_modules"
+  - "logs"
 
 require-dbt-version: [">=1.0.0", "<2.0.0"]
 
-seeds: 
-  +docs:
-    node_color: '#cd7f32'
+seeds:
+  jaffle_shop:
+    +docs:
+      node_color: "#cd7f32"
 
 models:
   jaffle_shop:
     +materialized: table
     staging:
+      +schema: stg_jaffle
       +materialized: view
-      +docs:
-        node_color: 'silver'
+      +tags: ["stg", "staging", "jaffle"]
+    intermediate:
+      +schema: int_jaffle
+      +materialized: table
+      +tags: ["int", "intermediate", "jaffle"]
+    marts:
+      +schema: mart_jaffle
+      +materialized: table
+      +tags: ["mart", "jaffle"]
     +docs:
-      node_color: 'gold'
+      node_color: "gold"
